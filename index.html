@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Mente del Caballo Muerto — rock psicodélico</title>
+<meta name="description" content="La Mente del Caballo Muerto. Rock alternativo, psicodelia y ruido desde el sur. Entra en la mente.">
+<meta property="og:title" content="La Mente del Caballo Muerto">
+<meta property="og:description" content="Una mente rota, poética y caótica. Escucha el ruido.">
+<meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Mono:wght@300;400&family=Inter+Tight:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   LA MENTE DEL CABALLO MUERTO
+   sistema: constelación ósea / museo en penumbra / ritual
+   ============================================================ */
+:root{
+  --negro:#050505;
+  --carbon:#131311;
+  --carbon-2:#1b1b18;
+  --hueso:#e6dfd0;
+  --hueso-dim:#9a948a;
+  --sangre:#6e1016;
+  --sangre-viva:#a3161f;
+  --oro:#a8894a;
+  --oro-claro:#c8ab6e;
+  --musgo:#2f3a28;
+  --purpura:#453153;
+  --serif:'Cormorant Garamond', Georgia, serif;
+  --mono:'IBM Plex Mono', monospace;
+  --sans:'Inter Tight', system-ui, sans-serif;
+  --transicion:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{background:var(--negro);color:var(--hueso);overflow-x:hidden}
+body{font-family:var(--serif);font-weight:300;line-height:1.6;cursor:none}
+@media (hover:none), (max-width:820px){ body{cursor:auto} }
+::selection{background:var(--sangre);color:var(--hueso)}
+a{color:inherit;text-decoration:none}
+img,svg,canvas{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:none;cursor:none}
+@media (hover:none), (max-width:820px){ button{cursor:pointer} }
+:focus-visible{outline:1px solid var(--oro);outline-offset:4px}
+
+/* ---------- capa cósmica fija ---------- */
+#cosmos{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* ---------- overlays: grano, scanlines, viñeta ---------- */
+.overlay{position:fixed;inset:0;pointer-events:none}
+.overlay--grano{z-index:60;opacity:.5;mix-blend-mode:overlay}
+.overlay--grano svg{width:100%;height:100%}
+.overlay--scan{z-index:59;opacity:.05;
+  background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(230,223,208,.5) 2px 3px)}
+.overlay--vineta{z-index:58;
+  background:radial-gradient(ellipse 80% 70% at 50% 45%, transparent 55%, rgba(0,0,0,.72) 100%)}
+
+/* ---------- preloader ---------- */
+#preloader{position:fixed;inset:0;z-index:200;background:var(--negro);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.4rem}
+#preloader .pre-linea{font-family:var(--mono);font-size:.8rem;letter-spacing:.35em;
+  color:var(--hueso-dim);text-transform:lowercase;min-height:1.2em}
+#preloader .pre-linea .caret{color:var(--sangre-viva);animation:parpadeo 1s steps(1) infinite}
+#preloader .pre-ojo{width:5px;height:5px;border-radius:50%;background:var(--sangre-viva);
+  box-shadow:0 0 18px 4px rgba(163,22,31,.55);opacity:0}
+@keyframes parpadeo{50%{opacity:0}}
+
+/* ---------- cursor ---------- */
+.cursor-punto,.cursor-aro{position:fixed;top:0;left:0;pointer-events:none;z-index:210;
+  border-radius:50%;transform:translate(-50%,-50%);mix-blend-mode:difference}
+.cursor-punto{width:5px;height:5px;background:var(--hueso)}
+.cursor-aro{width:34px;height:34px;border:1px solid rgba(230,223,208,.65);
+  transition:width .35s var(--transicion),height .35s var(--transicion),border-color .35s}
+.cursor-aro.activo{width:64px;height:64px;border-color:var(--oro-claro)}
+@media (hover:none), (max-width:820px){ .cursor-punto,.cursor-aro{display:none} }
+
+/* ---------- nav lateral ---------- */
+#nav-ritual{position:fixed;left:1.6rem;top:50%;transform:translateY(-50%);z-index:80;
+  display:flex;flex-direction:column;gap:1.15rem}
+#nav-ritual a{font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;
+  color:var(--hueso-dim);opacity:.55;transition:opacity .4s,color .4s,transform .4s var(--transicion);
+  display:flex;align-items:center;gap:.55rem}
+#nav-ritual a::before{content:"";width:14px;height:1px;background:currentColor;
+  transition:width .4s var(--transicion)}
+#nav-ritual a:hover,#nav-ritual a.activa{opacity:1;color:var(--oro-claro);transform:translateX(4px)}
+#nav-ritual a.activa::before{width:26px}
+@media (max-width:820px){ #nav-ritual{display:none} }
+
+/* marca fija */
+#marca{position:fixed;top:1.5rem;left:1.7rem;z-index:80;font-family:var(--mono);
+  font-size:.68rem;letter-spacing:.3em;color:var(--hueso-dim)}
+#marca b{color:var(--sangre-viva);font-weight:400}
+#estado-audio{position:fixed;top:1.5rem;right:1.7rem;z-index:80;font-family:var(--mono);
+  font-size:.62rem;letter-spacing:.25em;color:var(--hueso-dim);display:flex;gap:.6rem;align-items:center}
+#estado-audio .pulso{width:6px;height:6px;border-radius:50%;background:var(--hueso-dim);transition:.4s}
+body.sonando #estado-audio .pulso{background:var(--sangre-viva);
+  box-shadow:0 0 12px 2px rgba(163,22,31,.6);animation:latido 1.6s ease-in-out infinite}
+@keyframes latido{50%{transform:scale(1.5)}}
+
+/* ---------- layout general ---------- */
+main{position:relative;z-index:2}
+.seccion{position:relative;min-height:100vh;padding:16vh 8vw;display:flex;
+  flex-direction:column;justify-content:center}
+.eyebrow{font-family:var(--mono);font-size:.68rem;letter-spacing:.42em;
+  text-transform:uppercase;color:var(--oro);margin-bottom:2.2rem;display:flex;
+  align-items:center;gap:1rem}
+.eyebrow::after{content:"";height:1px;width:70px;background:linear-gradient(90deg,var(--oro),transparent)}
+.numeral{position:absolute;top:8vh;right:6vw;font-family:var(--mono);font-weight:300;
+  font-size:clamp(5rem,16vw,13rem);line-height:1;color:transparent;
+  -webkit-text-stroke:1px rgba(154,148,138,.16);user-select:none;pointer-events:none}
+.titulo{font-family:var(--serif);font-weight:300;font-size:clamp(2.6rem,7vw,5.6rem);
+  line-height:1.02;letter-spacing:.01em;max-width:14ch}
+.titulo em{font-style:italic;color:var(--oro-claro)}
+.prosa{max-width:56ch;font-size:clamp(1.1rem,1.6vw,1.35rem);color:var(--hueso-dim);
+  margin-top:2.4rem}
+.prosa strong{color:var(--hueso);font-weight:400}
+.linea-reveal{overflow:hidden}
+.linea-reveal>span{display:block;transform:translateY(110%)}
+
+/* ---------- HERO ---------- */
+#hero{min-height:100vh;display:flex;align-items:flex-end;justify-content:flex-start;
+  padding:0 8vw 12vh;position:relative}
+#hero .hero-eyebrow{position:absolute;top:18vh;left:8vw}
+#hero h1{font-family:var(--serif);font-weight:300;text-transform:uppercase;
+  font-size:clamp(2.4rem,8.5vw,8rem);line-height:.98;letter-spacing:.04em;max-width:12ch}
+#hero h1 .palabra{display:inline-block;overflow:hidden;vertical-align:top;margin-right:.28em}
+#hero h1 .palabra span{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(.35em)}
+#hero h1 .muerto{color:var(--sangre-viva);font-style:italic}
+#hero .hero-sub{margin-top:2rem;font-family:var(--mono);font-size:.72rem;
+  letter-spacing:.4em;color:var(--hueso-dim);text-transform:uppercase;opacity:0}
+#hero .scroll-pista{position:absolute;bottom:4.5vh;right:8vw;display:flex;flex-direction:column;
+  align-items:center;gap:.8rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.35em;
+  color:var(--hueso-dim);writing-mode:vertical-rl;opacity:0}
+#hero .scroll-pista::after{content:"";width:1px;height:56px;
+  background:linear-gradient(180deg,var(--oro),transparent);animation:gotear 2.6s ease-in-out infinite}
+@keyframes gotear{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}
+  56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* glitch ceremonial ocasional */
+.glitchable{position:relative}
+body.glitch .glitchable{animation:sacudida .18s steps(2) 1}
+body.glitch .glitchable::before,body.glitch .glitchable::after{
+  content:attr(data-texto);position:absolute;inset:0;overflow:hidden}
+body.glitch .glitchable::before{transform:translate(-3px,-2px);color:var(--sangre-viva);
+  clip-path:inset(12% 0 64% 0);opacity:.8}
+body.glitch .glitchable::after{transform:translate(3px,2px);color:var(--purpura);
+  clip-path:inset(68% 0 8% 0);opacity:.8}
+@keyframes sacudida{50%{transform:translateX(2px)}}
+
+/* ---------- I · nacimiento del ruido ---------- */
+#ruido{background:radial-gradient(ellipse 60% 50% at 20% 60%, rgba(110,16,22,.12), transparent 70%)}
+#ruido .manifiesto{font-size:clamp(1.6rem,3.4vw,2.9rem);line-height:1.35;max-width:26ch;
+  font-style:italic;color:var(--hueso)}
+#ruido .manifiesto .tacha{text-decoration:line-through;text-decoration-color:var(--sangre-viva);
+  text-decoration-thickness:2px;color:var(--hueso-dim)}
+#ruido .firma{margin-top:3rem;font-family:var(--mono);font-size:.7rem;
+  letter-spacing:.3em;color:var(--oro)}
+
+/* ---------- II · el caballo ---------- */
+#caballo{align-items:flex-start}
+#caballo .dos-col{display:grid;grid-template-columns:1.1fr .9fr;gap:6vw;align-items:center;width:100%}
+#caballo .costillar{width:100%;max-width:420px;justify-self:center;opacity:.85}
+#caballo .costillar path{fill:none;stroke:var(--oro);stroke-width:1.2;stroke-linecap:round;
+  filter:drop-shadow(0 0 6px rgba(168,137,74,.35))}
+#caballo .glosario{margin-top:3rem;display:grid;gap:1.4rem;max-width:52ch}
+#caballo .glosario div{display:grid;grid-template-columns:100px 1fr;gap:1.2rem;align-items:baseline;
+  border-top:1px solid rgba(154,148,138,.15);padding-top:1.1rem}
+#caballo .glosario dt{font-family:var(--mono);font-size:.66rem;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--sangre-viva)}
+#caballo .glosario dd{color:var(--hueso-dim);font-size:1.05rem}
+@media (max-width:900px){#caballo .dos-col{grid-template-columns:1fr}}
+
+/* ---------- III · la memoria ---------- */
+#memoria{min-height:130vh}
+#memoria .archivo{position:relative;margin-top:4rem;display:grid;
+  grid-template-columns:repeat(12,1fr);gap:2rem}
+.fragmento{position:relative;background:var(--carbon);border:1px solid rgba(154,148,138,.14);
+  padding:1.6rem 1.5rem 1.4rem;overflow:hidden;
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.fragmento::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+.fragmento .cinta{font-family:var(--mono);font-size:.58rem;letter-spacing:.3em;
+  color:var(--oro);text-transform:uppercase;margin-bottom:1rem;display:block}
+.fragmento p{font-size:1.05rem;font-style:italic;color:var(--hueso-dim)}
+.fragmento .vhs{margin-top:1.2rem;height:86px;position:relative;overflow:hidden;
+  background:linear-gradient(120deg,var(--musgo),#0b0f09 60%)}
+.fragmento .vhs::after{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,rgba(230,223,208,.06) 0 1px,transparent 1px 3px);
+  animation:tracking 7s linear infinite}
+.fragmento:nth-child(2) .vhs{background:linear-gradient(160deg,var(--purpura),#0d0812 65%)}
+.fragmento:nth-child(3) .vhs{background:linear-gradient(200deg,var(--sangre),#120507 60%)}
+.fragmento:nth-child(4) .vhs{background:linear-gradient(140deg,#4a3c1e,#0f0c05 60%)}
+@keyframes tracking{0%{transform:translateY(-6px)}50%{transform:translateY(6px)}100%{transform:translateY(-6px)}}
+.fragmento:nth-child(1){grid-column:1/5}
+.fragmento:nth-child(2){grid-column:6/10;margin-top:9rem}
+.fragmento:nth-child(3){grid-column:3/7;margin-top:5rem}
+.fragmento:nth-child(4){grid-column:8/12;margin-top:-3rem}
+@media (max-width:900px){
+  #memoria .archivo{grid-template-columns:1fr;gap:2.2rem}
+  .fragmento{grid-column:1/-1!important;margin-top:0!important}
+}
+
+/* ---------- IV · las canciones (reproductor) ---------- */
+#canciones .altar-sonoro{display:grid;grid-template-columns:minmax(260px,380px) 1fr;
+  gap:5vw;align-items:center;margin-top:2rem}
+.vinilo-marco{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.vinilo{position:relative;width:100%;aspect-ratio:1;border-radius:50%;
+  background:
+    radial-gradient(circle at 34% 30%, rgba(230,223,208,.10), transparent 42%),
+    repeating-radial-gradient(circle, #101010 0 2px, #060606 2px 4px);
+  box-shadow:0 0 0 1px rgba(154,148,138,.18), 0 40px 80px -30px rgba(0,0,0,1),
+    inset 0 0 60px rgba(0,0,0,.8);
+  animation:girar 9s linear infinite;animation-play-state:paused}
+body.sonando .vinilo{animation-play-state:running}
+@keyframes girar{to{transform:rotate(360deg)}}
+.vinilo .sello{position:absolute;inset:34%;border-radius:50%;
+  background:radial-gradient(circle,#3f331c,#241d10 70%);
+  border:1px solid rgba(200,171,110,.4);display:grid;place-items:center;text-align:center;
+  font-family:var(--mono);font-size:.5rem;letter-spacing:.22em;color:var(--oro-claro);
+  text-transform:uppercase;line-height:1.9;padding:1rem}
+.vinilo .sello::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;
+  background:var(--negro);box-shadow:0 0 0 2px rgba(200,171,110,.35)}
+.brazo{position:absolute;top:-4%;right:-3%;width:36%;height:56%;pointer-events:none;
+  transform-origin:82% 12%;transform:rotate(-14deg);transition:transform 1.4s var(--transicion)}
+body.sonando .brazo{transform:rotate(8deg)}
+.brazo::before{content:"";position:absolute;top:10%;right:14%;width:2px;height:78%;
+  background:linear-gradient(180deg,var(--oro-claro),rgba(200,171,110,.25))}
+.brazo::after{content:"";position:absolute;top:8%;right:11.5%;width:12px;height:12px;
+  border-radius:50%;background:var(--oro);box-shadow:0 0 14px rgba(200,171,110,.5)}
+.consola .lista{margin-top:2.4rem;border-top:1px solid rgba(154,148,138,.18)}
+.pista{display:grid;grid-template-columns:2.4rem 1fr auto;align-items:center;gap:1.4rem;
+  width:100%;text-align:left;padding:1.15rem .4rem;
+  border-bottom:1px solid rgba(154,148,138,.18);color:var(--hueso-dim);
+  transition:color .4s,padding-left .5s var(--transicion),background .5s}
+.pista:hover,.pista.viva{color:var(--hueso);padding-left:1.1rem;
+  background:linear-gradient(90deg,rgba(110,16,22,.14),transparent 70%)}
+.pista .n{font-family:var(--mono);font-size:.64rem;letter-spacing:.2em;color:var(--oro)}
+.pista .t{font-family:var(--serif);font-size:clamp(1.2rem,2.1vw,1.7rem);font-style:italic}
+.pista .d{font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;color:var(--hueso-dim)}
+.pista.viva .n{color:var(--sangre-viva)}
+#eq{display:flex;align-items:flex-end;gap:3px;height:64px;margin-top:2.2rem}
+#eq span{flex:1;background:linear-gradient(180deg,var(--oro-claro),var(--sangre));
+  height:100%;transform:scaleY(.06);transform-origin:bottom;opacity:.9;
+  transition:transform .08s linear}
+#btn-ritual{margin-top:2.4rem;display:inline-flex;align-items:center;gap:1rem;
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;
+  color:var(--hueso);border:1px solid rgba(200,171,110,.4);padding:1rem 1.8rem;
+  transition:border-color .4s,box-shadow .4s,color .4s;position:relative;overflow:hidden}
+#btn-ritual:hover{border-color:var(--oro-claro);box-shadow:0 0 30px -8px rgba(200,171,110,.5)}
+#btn-ritual .icono{width:8px;height:8px;background:var(--sangre-viva);border-radius:50%}
+body.sonando #btn-ritual .icono{border-radius:1px;background:var(--oro-claro)}
+.nota-sonido{margin-top:1rem;font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;
+  color:var(--hueso-dim);opacity:.7}
+@media (max-width:900px){#canciones .altar-sonoro{grid-template-columns:1fr}
+  .vinilo-marco{max-width:320px;margin:0 auto}}
+
+/* ---------- V · los conciertos ---------- */
+#conciertos .mapa{position:relative;margin-top:3rem;padding-left:3.2rem}
+#conciertos svg.ruta{position:absolute;left:0;top:0;height:100%;width:2.4rem;overflow:visible}
+#conciertos svg.ruta path{fill:none;stroke:var(--oro);stroke-width:1.4;
+  filter:drop-shadow(0 0 8px rgba(200,171,110,.45))}
+.fecha{position:relative;padding:2.2rem 0;border-bottom:1px dashed rgba(154,148,138,.18);
+  display:grid;grid-template-columns:120px 1fr auto;gap:2rem;align-items:baseline}
+.fecha::before{content:"";position:absolute;left:-2.55rem;top:50%;width:9px;height:9px;
+  border-radius:50%;background:var(--negro);border:1px solid var(--oro);
+  box-shadow:0 0 12px rgba(200,171,110,.5);transform:translateY(-50%)}
+.fecha .cuando{font-family:var(--mono);font-size:.66rem;letter-spacing:.24em;color:var(--oro)}
+.fecha .donde{font-size:clamp(1.3rem,2.6vw,2rem);font-style:italic}
+.fecha .lugar{font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;color:var(--hueso-dim)}
+.fecha .agotado{color:var(--sangre-viva)}
+@media (max-width:700px){.fecha{grid-template-columns:1fr;gap:.4rem}}
+
+/* ---------- VI · el ritual (galería) ---------- */
+#ritual{min-height:140vh;overflow:hidden}
+#ritual-espacio{position:relative;height:90vh;margin-top:2rem;perspective:1200px}
+#ritual-escena{position:absolute;inset:0;transform-style:preserve-3d;
+  transition:transform .6s var(--transicion)}
+.pieza{position:absolute;width:min(30vw,300px);aspect-ratio:3/4;overflow:hidden;
+  border:1px solid rgba(154,148,138,.16);background:var(--carbon);
+  box-shadow:0 50px 90px -40px rgba(0,0,0,1);
+  transition:filter .6s,transform .6s var(--transicion)}
+.pieza .lienzo{position:absolute;inset:0;filter:saturate(.85) contrast(1.05)}
+.pieza::after{content:attr(data-obra);position:absolute;left:0;right:0;bottom:0;
+  padding:.9rem 1rem;font-family:var(--mono);font-size:.56rem;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--hueso-dim);
+  background:linear-gradient(180deg,transparent,rgba(5,5,5,.92));
+  opacity:0;transition:opacity .5s}
+.pieza:hover{filter:brightness(1.15)}
+.pieza:hover::after{opacity:1}
+.p1{left:4%;top:6%;--z:-160px}
+.p2{left:38%;top:0%;width:min(24vw,240px);--z:60px}
+.p3{right:6%;top:10%;--z:-260px}
+.p4{left:16%;bottom:8%;width:min(24vw,250px);--z:120px}
+.p5{left:50%;bottom:2%;--z:-80px}
+.p6{right:12%;bottom:14%;width:min(20vw,210px);--z:-320px}
+/* óleos generados */
+.l1{background:radial-gradient(ellipse at 30% 70%,var(--musgo),transparent 60%),
+  radial-gradient(ellipse at 70% 20%,rgba(110,16,22,.7),transparent 55%),
+  conic-gradient(from 210deg at 50% 60%,#0a0a08,#1c1712,#0a0a08)}
+.l2{background:radial-gradient(circle at 50% 35%,rgba(200,171,110,.55),transparent 45%),
+  linear-gradient(200deg,#141018,var(--purpura) 140%)}
+.l3{background:radial-gradient(ellipse at 60% 80%,rgba(163,22,31,.65),transparent 55%),
+  linear-gradient(340deg,#0c0505,#241012 80%)}
+.l4{background:radial-gradient(ellipse at 20% 20%,rgba(230,223,208,.18),transparent 50%),
+  linear-gradient(160deg,#101408,var(--musgo) 130%)}
+.l5{background:conic-gradient(from 40deg at 40% 40%,#08080a,var(--purpura),#08080a 70%),
+  radial-gradient(circle at 70% 70%,rgba(200,171,110,.3),transparent 50%)}
+.l6{background:radial-gradient(ellipse at 50% 100%,rgba(110,16,22,.8),transparent 60%),
+  linear-gradient(0deg,#050505,#171310)}
+.lienzo::before{content:"";position:absolute;inset:0;mix-blend-mode:soft-light;opacity:.9;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='o'%3E%3CfeTurbulence type='turbulence' baseFrequency='.012 .02' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .75 0 0 0 0 .6 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23o)'/%3E%3C/svg%3E")}
+@media (max-width:820px){
+  #ritual-espacio{height:auto;perspective:none;display:grid;gap:2rem;grid-template-columns:1fr 1fr}
+  #ritual-escena{position:static;display:contents}
+  .pieza{position:static;width:100%;transform:none!important}
+  .pieza::after{opacity:1}
+}
+
+/* ---------- VII · discografía ---------- */
+#discos .estantes{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;margin-top:3.5rem}
+.disco{position:relative}
+.portada{position:relative;aspect-ratio:1;overflow:hidden;border:1px solid rgba(154,148,138,.16);
+  transition:transform .7s var(--transicion),box-shadow .7s;transform-style:preserve-3d}
+.disco:hover .portada{transform:translateY(-10px) rotateX(4deg) rotateY(-4deg);
+  box-shadow:0 60px 80px -40px rgba(0,0,0,1),0 0 60px -20px rgba(110,16,22,.4)}
+.portada .arte{position:absolute;inset:0}
+.a1{background:radial-gradient(circle at 50% 42%,rgba(230,223,208,.85),rgba(230,223,208,.06) 26%,transparent 40%),
+  radial-gradient(circle at 50% 42%,transparent 27%,rgba(110,16,22,.5) 29%,transparent 33%),#070707}
+.a2{background:linear-gradient(180deg,#0a0712,var(--purpura) 220%),
+  radial-gradient(ellipse at 50% 100%,rgba(200,171,110,.4),transparent 55%)}
+.a3{background:linear-gradient(0deg,#0a0c07,transparent),
+  repeating-linear-gradient(90deg,var(--musgo) 0 2px,transparent 2px 26px),#0a0c07}
+.portada .glitch-capa{position:absolute;inset:0;opacity:0;pointer-events:none}
+.disco:hover .glitch-capa{opacity:1;animation:cortes .5s steps(3) infinite}
+.glitch-capa i{position:absolute;left:0;right:0;height:8%;
+  background:inherit;filter:hue-rotate(40deg) saturate(3);mix-blend-mode:screen}
+@keyframes cortes{
+  0%{clip-path:inset(10% 0 82% 0);transform:translateX(-6px)}
+  50%{clip-path:inset(64% 0 20% 0);transform:translateX(6px)}
+  100%{clip-path:inset(38% 0 50% 0);transform:translateX(-3px)}}
+.disco figcaption{margin-top:1.3rem;display:flex;justify-content:space-between;align-items:baseline}
+.disco .nombre{font-style:italic;font-size:1.25rem}
+.disco .anio{font-family:var(--mono);font-size:.62rem;letter-spacing:.25em;color:var(--oro)}
+@media (max-width:820px){#discos .estantes{grid-template-columns:1fr;gap:2.4rem}}
+
+/* ---------- contacto / footer altar ---------- */
+#contacto{min-height:80vh}
+#contacto .invocaciones{margin-top:3rem;display:grid;gap:1.6rem;max-width:520px}
+#contacto .invocaciones a{display:flex;justify-content:space-between;align-items:baseline;
+  border-bottom:1px solid rgba(154,148,138,.2);padding-bottom:1rem;
+  font-size:clamp(1.2rem,2.4vw,1.8rem);font-style:italic;color:var(--hueso-dim);
+  transition:color .4s,border-color .4s,letter-spacing .5s var(--transicion)}
+#contacto .invocaciones a:hover{color:var(--hueso);border-color:var(--oro);letter-spacing:.04em}
+#contacto .invocaciones .via{font-family:var(--mono);font-size:.6rem;letter-spacing:.25em;
+  color:var(--oro);font-style:normal}
+footer{position:relative;z-index:2;padding:20vh 8vw 6vh;text-align:center;overflow:hidden}
+footer .ojos{display:flex;justify-content:center;gap:4.5rem;margin-bottom:4rem}
+footer .ojo{width:8px;height:8px;border-radius:50%;background:var(--sangre-viva);
+  box-shadow:0 0 22px 6px rgba(163,22,31,.55)}
+footer .lema{font-family:var(--serif);font-style:italic;font-size:clamp(1.4rem,3vw,2.2rem);
+  color:var(--hueso-dim);max-width:30ch;margin:0 auto}
+footer .marquesina{margin-top:6rem;overflow:hidden;white-space:nowrap;
+  border-top:1px solid rgba(154,148,138,.14);border-bottom:1px solid rgba(154,148,138,.14);
+  padding:1.1rem 0;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+footer .marquesina div{display:inline-block;animation:desfile 32s linear infinite;
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.5em;text-transform:uppercase;
+  color:var(--hueso-dim)}
+footer .marquesina b{color:var(--sangre-viva);font-weight:400}
+@keyframes desfile{to{transform:translateX(-50%)}}
+footer .legal{margin-top:3rem;font-family:var(--mono);font-size:.56rem;
+  letter-spacing:.3em;color:rgba(154,148,138,.5)}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  #hero h1 .palabra span{opacity:1;filter:none;transform:none}
+  #hero .hero-sub,#hero .scroll-pista{opacity:1}
+  .linea-reveal>span{transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- preloader -->
+<div id="preloader" aria-hidden="true">
+  <div class="pre-ojo"></div>
+  <div class="pre-linea"><span id="pre-texto"></span><span class="caret">_</span></div>
+</div>
+
+<!-- cursor -->
+<div class="cursor-punto" aria-hidden="true"></div>
+<div class="cursor-aro" aria-hidden="true"></div>
+
+<!-- capa cósmica -->
+<canvas id="cosmos" aria-hidden="true"></canvas>
+
+<!-- marca + estado -->
+<div id="marca">LMDCM <b>·</b> MMXXVI</div>
+<div id="estado-audio"><span class="pulso"></span><span id="estado-texto">silencio</span></div>
+
+<!-- nav ritual -->
+<nav id="nav-ritual" aria-label="Secciones">
+  <a href="#ruido" data-hover>I</a>
+  <a href="#caballo" data-hover>II</a>
+  <a href="#memoria" data-hover>III</a>
+  <a href="#canciones" data-hover>IV</a>
+  <a href="#conciertos" data-hover>V</a>
+  <a href="#ritual" data-hover>VI</a>
+  <a href="#contacto" data-hover>VII</a>
+</nav>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <header id="hero">
+    <p class="eyebrow hero-eyebrow">rock psicodélico · desde el subsuelo</p>
+    <div>
+      <h1 id="titulo-banda" class="glitchable" data-texto="LA MENTE DEL CABALLO MUERTO">
+        <span class="palabra"><span>LA</span></span>
+        <span class="palabra"><span>MENTE</span></span>
+        <span class="palabra"><span>DEL</span></span><br>
+        <span class="palabra"><span>CABALLO</span></span>
+        <span class="palabra muerto"><span>MUERTO</span></span>
+      </h1>
+      <p class="hero-sub">nuevo álbum · <em>osamenta</em> · ya galopa</p>
+    </div>
+    <span class="scroll-pista">desciende</span>
+  </header>
+
+  <!-- ============ I · NACIMIENTO DEL RUIDO ============ -->
+  <section id="ruido" class="seccion">
+    <span class="numeral" aria-hidden="true">I</span>
+    <p class="eyebrow">nacimiento del ruido</p>
+    <p class="manifiesto">
+      <span class="linea-reveal"><span>No empezamos con una canción.</span></span>
+      <span class="linea-reveal"><span>Empezamos con un <span class="tacha">silencio</span> zumbido</span></span>
+      <span class="linea-reveal"><span>que no se dejaba apagar.</span></span>
+      <span class="linea-reveal"><span>Le pusimos cuerdas. Le pusimos piel.</span></span>
+      <span class="linea-reveal"><span>Y el zumbido aprendió a <em>galopar</em>.</span></span>
+    </p>
+    <p class="firma">— acta fundacional · sala de ensayo, invierno</p>
+  </section>
+
+  <!-- ============ II · EL CABALLO ============ -->
+  <section id="caballo" class="seccion">
+    <span class="numeral" aria-hidden="true">II</span>
+    <p class="eyebrow">el caballo</p>
+    <div class="dos-col">
+      <div>
+        <h2 class="titulo">El caballo es <em>la mente</em>: corre aunque ya no exista el cuerpo.</h2>
+        <dl class="glosario">
+          <div><dt>crin</dt><dd>los pensamientos que se enredan de noche y nadie peina.</dd></div>
+          <div><dt>cascos</dt><dd>el ritmo. Cuatro golpes por compás contra el piso del cráneo.</dd></div>
+          <div><dt>costillar</dt><dd>la jaula donde guardamos las canciones que no mostramos.</dd></div>
+          <div><dt>ojos</dt><dd>siguen brillando. Eso es lo que no se explica.</dd></div>
+        </dl>
+      </div>
+      <svg class="costillar" viewBox="0 0 300 340" aria-hidden="true">
+        <path class="hueso-trazo" d="M150 18 C 150 90 150 230 150 322"/>
+        <path class="hueso-trazo" d="M150 60 C 96 74 66 122 74 178 C 78 208 96 228 118 238"/>
+        <path class="hueso-trazo" d="M150 60 C 204 74 234 122 226 178 C 222 208 204 228 182 238"/>
+        <path class="hueso-trazo" d="M150 100 C 106 112 84 150 90 196 C 93 219 107 235 124 243"/>
+        <path class="hueso-trazo" d="M150 100 C 194 112 216 150 210 196 C 207 219 193 235 176 243"/>
+        <path class="hueso-trazo" d="M150 140 C 117 150 100 180 104 214 C 106 231 116 243 129 249"/>
+        <path class="hueso-trazo" d="M150 140 C 183 150 200 180 196 214 C 194 231 184 243 171 249"/>
+        <path class="hueso-trazo" d="M150 180 C 128 188 118 208 121 232 C 123 244 130 252 138 256"/>
+        <path class="hueso-trazo" d="M150 180 C 172 188 182 208 179 232 C 177 244 170 252 162 256"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============ III · LA MEMORIA ============ -->
+  <section id="memoria" class="seccion">
+    <span class="numeral" aria-hidden="true">III</span>
+    <p class="eyebrow">la memoria</p>
+    <h2 class="titulo">Archivo de cosas que <em>quizás</em> pasaron</h2>
+    <div class="archivo">
+      <article class="fragmento" data-velocidad="0.06">
+        <span class="cinta">cinta 001 · primer ensayo</span>
+        <p>La grabadora captó doce minutos de ruido y, al fondo, algo que respira. Nadie recuerda haber respirado así.</p>
+        <div class="vhs"></div>
+      </article>
+      <article class="fragmento" data-velocidad="-0.1">
+        <span class="cinta">cinta 004 · el sueño compartido</span>
+        <p>Tres integrantes soñaron el mismo pasto seco la misma noche. La canción se llamó sola.</p>
+        <div class="vhs"></div>
+      </article>
+      <article class="fragmento" data-velocidad="0.12">
+        <span class="cinta">cinta 009 · toque en el galpón</span>
+        <p>Se cortó la luz en el tercer tema. El público siguió cantando a oscuras. Fue la mejor versión.</p>
+        <div class="vhs"></div>
+      </article>
+      <article class="fragmento" data-velocidad="-0.05">
+        <span class="cinta">cinta 013 · fotografía velada</span>
+        <p>En el único rollo del invierno, todas las fotos salieron negras menos una: un pastizal. Ninguno fotografió un pastizal.</p>
+        <div class="vhs"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ IV · LAS CANCIONES ============ -->
+  <section id="canciones" class="seccion">
+    <span class="numeral" aria-hidden="true">IV</span>
+    <p class="eyebrow">las canciones</p>
+    <h2 class="titulo">Osamenta <em>(2026)</em></h2>
+    <div class="altar-sonoro">
+      <div class="vinilo-marco">
+        <div class="vinilo" aria-hidden="true">
+          <div class="sello">la mente del<br>caballo muerto<br>· osamenta ·<br>33 ⅓ rpm</div>
+        </div>
+        <div class="brazo" aria-hidden="true"></div>
+      </div>
+      <div class="consola">
+        <div class="lista" role="list">
+          <button class="pista viva" role="listitem" data-freq="55" data-hover>
+            <span class="n">01</span><span class="t">Crin de estática</span><span class="d">6:12</span>
+          </button>
+          <button class="pista" role="listitem" data-freq="49" data-hover>
+            <span class="n">02</span><span class="t">El pasto crece hacia adentro</span><span class="d">4:47</span>
+          </button>
+          <button class="pista" role="listitem" data-freq="65.4" data-hover>
+            <span class="n">03</span><span class="t">Ojos de carbón</span><span class="d">7:03</span>
+          </button>
+          <button class="pista" role="listitem" data-freq="43.65" data-hover>
+            <span class="n">04</span><span class="t">Marcha fúnebre para una idea</span><span class="d">5:28</span>
+          </button>
+          <button class="pista" role="listitem" data-freq="58.27" data-hover>
+            <span class="n">05</span><span class="t">Relincho en re menor</span><span class="d">9:41</span>
+          </button>
+        </div>
+        <div id="eq" aria-hidden="true"></div>
+        <button id="btn-ritual" data-hover aria-pressed="false">
+          <span class="icono"></span><span id="btn-texto">iniciar el ritual</span>
+        </button>
+        <p class="nota-sonido">· el sonido se genera en vivo dentro de tu navegador ·</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ V · LOS CONCIERTOS ============ -->
+  <section id="conciertos" class="seccion">
+    <span class="numeral" aria-hidden="true">V</span>
+    <p class="eyebrow">los conciertos</p>
+    <h2 class="titulo">Ruta de la <em>estampida</em></h2>
+    <div class="mapa">
+      <svg class="ruta" viewBox="0 0 20 1000" preserveAspectRatio="none" aria-hidden="true">
+        <path id="ruta-linea" d="M10 0 C 16 120 4 240 10 360 C 16 480 4 600 10 720 C 15 840 6 930 10 1000"/>
+      </svg>
+      <div class="fecha"><span class="cuando">14 · AGO · 2026</span><span class="donde">Concepción</span><span class="lugar">GALPÓN AUSTRAL · 21:00</span></div>
+      <div class="fecha"><span class="cuando">29 · AGO · 2026</span><span class="donde">Santiago</span><span class="lugar">TEATRO SUBTERRA · 21:30</span></div>
+      <div class="fecha"><span class="cuando">12 · SEP · 2026</span><span class="donde">Valparaíso</span><span class="lugar">EX FÁBRICA DE HIELO · 22:00</span></div>
+      <div class="fecha"><span class="cuando">03 · OCT · 2026</span><span class="donde">Mendoza</span><span class="lugar agotado">BODEGA VIEJA · AGOTADO</span></div>
+      <div class="fecha"><span class="cuando">17 · OCT · 2026</span><span class="donde">Buenos Aires</span><span class="lugar">EL ESTABLO · 23:00</span></div>
+    </div>
+  </section>
+
+  <!-- ============ VI · EL RITUAL ============ -->
+  <section id="ritual" class="seccion">
+    <span class="numeral" aria-hidden="true">VI</span>
+    <p class="eyebrow">el ritual · galería</p>
+    <h2 class="titulo">Sala de las <em>apariciones</em></h2>
+    <div id="ritual-espacio">
+      <div id="ritual-escena">
+        <figure class="pieza p1" data-obra="óleo I · niebla sobre el potrero" data-hover><div class="lienzo l1"></div></figure>
+        <figure class="pieza p2" data-obra="óleo II · la lámpara del establo" data-hover><div class="lienzo l2"></div></figure>
+        <figure class="pieza p3" data-obra="óleo III · sangre en el ojo" data-hover><div class="lienzo l3"></div></figure>
+        <figure class="pieza p4" data-obra="óleo IV · musgo sobre hueso" data-hover><div class="lienzo l4"></div></figure>
+        <figure class="pieza p5" data-obra="óleo V · el sueño violeta" data-hover><div class="lienzo l5"></div></figure>
+        <figure class="pieza p6" data-obra="óleo VI · brasa final" data-hover><div class="lienzo l6"></div></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VII-b · DISCOGRAFÍA ============ -->
+  <section id="discos" class="seccion">
+    <p class="eyebrow">discografía</p>
+    <h2 class="titulo">Tres vidas <em>anteriores</em></h2>
+    <div class="estantes">
+      <figure class="disco" data-hover>
+        <div class="portada"><div class="arte a1"></div>
+          <div class="glitch-capa a1"></div></div>
+        <figcaption><span class="nombre">Osamenta</span><span class="anio">2026</span></figcaption>
+      </figure>
+      <figure class="disco" data-hover>
+        <div class="portada"><div class="arte a2"></div>
+          <div class="glitch-capa a2"></div></div>
+        <figcaption><span class="nombre">Niebla eléctrica</span><span class="anio">2024</span></figcaption>
+      </figure>
+      <figure class="disco" data-hover>
+        <div class="portada"><div class="arte a3"></div>
+          <div class="glitch-capa a3"></div></div>
+        <figcaption><span class="nombre">El establo vacío</span><span class="anio">2022</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ VII · CONTACTO ============ -->
+  <section id="contacto" class="seccion">
+    <span class="numeral" aria-hidden="true">VII</span>
+    <p class="eyebrow">contacto</p>
+    <h2 class="titulo">Invoca a la <em>banda</em></h2>
+    <div class="invocaciones">
+      <a href="mailto:lamente@caballomuerto.cl" data-hover><span>lamente@caballomuerto.cl</span><span class="via">correo</span></a>
+      <a href="#" data-hover><span>@lamentedelcaballomuerto</span><span class="via">instagram</span></a>
+      <a href="#" data-hover><span>caballomuerto.bandcamp.com</span><span class="via">bandcamp</span></a>
+      <a href="#" data-hover><span>prensa &amp; management</span><span class="via">booking</span></a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ALTAR ============ -->
+<footer>
+  <div class="ojos" aria-hidden="true"><span class="ojo"></span><span class="ojo"></span></div>
+  <p class="lema">El caballo no murió.<br>Solo cerró los ojos hacia afuera.</p>
+  <div class="marquesina" aria-hidden="true">
+    <div>
+      la mente del caballo muerto <b>·</b> osamenta <b>·</b> la mente del caballo muerto <b>·</b> niebla eléctrica <b>·</b> la mente del caballo muerto <b>·</b> el establo vacío <b>·</b>&nbsp;
+      la mente del caballo muerto <b>·</b> osamenta <b>·</b> la mente del caballo muerto <b>·</b> niebla eléctrica <b>·</b> la mente del caballo muerto <b>·</b> el establo vacío <b>·</b>&nbsp;
+    </div>
+  </div>
+  <p class="legal">MMXXVI · GRABADO EN EL SUR · NINGÚN CABALLO FUE DESPERTADO</p>
+</footer>
+
+<!-- overlays -->
+<div class="overlay overlay--vineta" aria-hidden="true"></div>
+<div class="overlay overlay--scan" aria-hidden="true"></div>
+<div class="overlay overlay--grano" aria-hidden="true">
+  <svg><filter id="grano-f"><feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="3" stitchTiles="stitch">
+  <animate attributeName="seed" values="1;9;3;7;1" dur=".6s" repeatCount="indefinite"/></feTurbulence>
+  <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0"/></filter>
+  <rect width="100%" height="100%" filter="url(#grano-f)"/></svg>
+</div>
+
+<!-- fuente del caballo: trazos que se convierten en estrellas (oculto) -->
+<svg id="caballo-src" width="0" height="0" viewBox="0 0 1000 700" style="position:absolute;visibility:hidden" aria-hidden="true">
+  <!-- línea dorsal: cruz → grupa -->
+  <path d="M262 232 C 300 196 352 176 420 172 C 520 166 560 176 640 184 C 700 190 730 200 748 224"/>
+  <!-- cráneo -->
+  <path d="M258 236 C 236 246 212 262 190 286 C 168 310 150 332 142 356 L 132 380 C 130 390 136 396 146 394 L 168 388"/>
+  <path d="M168 388 C 186 372 200 352 216 336 C 236 316 254 300 268 290"/>
+  <path d="M262 232 C 258 252 260 272 268 290"/>
+  <!-- cuello inferior / pecho -->
+  <path d="M268 290 C 300 302 334 308 368 306 C 398 304 416 296 430 282 C 438 300 440 318 438 334"/>
+  <!-- costillas -->
+  <path d="M446 190 C 472 248 476 306 442 354"/>
+  <path d="M478 188 C 504 248 508 310 474 360"/>
+  <path d="M510 186 C 536 248 540 312 506 364"/>
+  <path d="M542 186 C 568 248 572 312 538 364"/>
+  <path d="M574 186 C 600 246 604 308 570 360"/>
+  <path d="M606 188 C 630 244 634 304 602 354"/>
+  <path d="M638 192 C 660 242 664 298 634 346"/>
+  <!-- vientre -->
+  <path d="M438 334 C 500 374 580 372 648 340"/>
+  <!-- pelvis y grupa -->
+  <path d="M700 196 C 724 206 740 222 748 240 C 754 254 752 268 744 280"/>
+  <!-- cola -->
+  <path d="M750 234 C 792 268 812 316 810 372 C 808 420 792 462 768 496"/>
+  <path d="M748 244 C 778 292 786 344 774 398"/>
+  <!-- pata delantera 1 -->
+  <path d="M430 300 L 424 420 L 418 470 L 414 548 L 410 578 L 402 596 L 424 598"/>
+  <!-- pata delantera 2 -->
+  <path d="M452 306 L 450 424 L 458 472 L 460 550 L 462 580 L 456 598 L 478 598"/>
+  <!-- pata trasera 1 -->
+  <path d="M704 282 C 716 316 724 344 718 372 L 700 428 C 696 444 700 456 708 464 L 716 548 L 718 580 L 712 598 L 734 598"/>
+  <!-- pata trasera 2 -->
+  <path d="M668 300 C 676 330 678 356 670 380 L 656 430 C 652 446 656 458 664 466 L 668 552 L 668 582 L 662 598 L 684 598"/>
+  <!-- raíces bajo los cascos -->
+  <path d="M410 600 C 402 622 412 636 400 656"/>
+  <path d="M462 600 C 470 620 458 638 468 658"/>
+  <path d="M714 600 C 706 620 718 638 708 660"/>
+  <path d="M666 600 C 674 618 660 636 672 656"/>
+  <!-- crines / raíces que suben del lomo -->
+  <path d="M300 200 C 288 176 296 152 282 130"/>
+  <path d="M350 182 C 342 158 352 136 340 112"/>
+  <path d="M410 172 C 406 148 416 128 406 104"/>
+</svg>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ============================================================
+   LMDCM · motor de la experiencia
+   ============================================================ */
+(function(){
+"use strict";
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esMovil = window.matchMedia("(hover: none), (max-width: 820px)").matches;
+gsap.registerPlugin(ScrollTrigger);
+
+/* ---------- 1 · PRELOADER ---------- */
+const pre = document.getElementById("preloader");
+const preTexto = document.getElementById("pre-texto");
+const frase = "¿oyes los cascos?";
+function cerrarPreloader(){
+  gsap.to(pre,{opacity:0,duration:.9,ease:"power2.inOut",
+    onComplete:()=>{pre.remove();entradaHero();}});
+}
+if(reduceMotion){ pre.remove(); entradaHeroInstantanea(); }
+else{
+  gsap.to(".pre-ojo",{opacity:1,duration:1.2,ease:"power2.out",delay:.15});
+  let i=0;
+  const tipeo=setInterval(()=>{
+    preTexto.textContent=frase.slice(0,++i);
+    if(i>=frase.length){clearInterval(tipeo);setTimeout(cerrarPreloader,650);}
+  },55);
+}
+
+/* ---------- 2 · CURSOR ---------- */
+if(!esMovil){
+  const punto=document.querySelector(".cursor-punto");
+  const aro=document.querySelector(".cursor-aro");
+  const pos={x:innerWidth/2,y:innerHeight/2}, aroPos={...pos};
+  addEventListener("pointermove",e=>{pos.x=e.clientX;pos.y=e.clientY;
+    punto.style.transform=`translate(${pos.x}px,${pos.y}px) translate(-50%,-50%)`;});
+  gsap.ticker.add(()=>{
+    aroPos.x+= (pos.x-aroPos.x)*.14; aroPos.y+=(pos.y-aroPos.y)*.14;
+    aro.style.transform=`translate(${aroPos.x}px,${aroPos.y}px) translate(-50%,-50%)`;});
+  document.querySelectorAll("[data-hover]").forEach(el=>{
+    el.addEventListener("pointerenter",()=>aro.classList.add("activo"));
+    el.addEventListener("pointerleave",()=>aro.classList.remove("activo"));
+  });
+}
+
+/* ---------- 3 · COSMOS: estrellas, polvo y el caballo ---------- */
+const canvas=document.getElementById("cosmos");
+const renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:true,
+  powerPreference:"high-performance"});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
+const escena=new THREE.Scene();
+escena.fog=new THREE.FogExp2(0x050505,0.0011);
+const camara=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,1,2000);
+camara.position.z=500;
+
+/* sprite suave para todas las partículas */
+function texturaGlow(hex){
+  const c=document.createElement("canvas");c.width=c.height=64;
+  const g=c.getContext("2d");
+  const rad=g.createRadialGradient(32,32,0,32,32,32);
+  rad.addColorStop(0,hex);rad.addColorStop(.35,hex+"aa");rad.addColorStop(1,"transparent");
+  g.fillStyle=rad;g.fillRect(0,0,64,64);
+  return new THREE.CanvasTexture(c);
+}
+const texHueso=texturaGlow("#e6dfd0"), texOro=texturaGlow("#c8ab6e"),
+      texSangre=texturaGlow("#ff3540");
+
+/* estrellas de fondo */
+const nEstrellas=esMovil?450:1100;
+const geoE=new THREE.BufferGeometry(), posE=new Float32Array(nEstrellas*3);
+for(let i=0;i<nEstrellas;i++){
+  const r=650+Math.random()*750, th=Math.random()*Math.PI*2, ph=Math.acos(2*Math.random()-1);
+  posE[i*3]=r*Math.sin(ph)*Math.cos(th);
+  posE[i*3+1]=r*Math.sin(ph)*Math.sin(th)*.6;
+  posE[i*3+2]=-Math.abs(r*Math.cos(ph))*.7;
+}
+geoE.setAttribute("position",new THREE.BufferAttribute(posE,3));
+const estrellas=new THREE.Points(geoE,new THREE.PointsMaterial({size:2.2,map:texHueso,
+  transparent:true,opacity:.55,depthWrite:false,blending:THREE.AdditiveBlending}));
+escena.add(estrellas);
+
+/* polvo que sube */
+const nPolvo=esMovil?90:220;
+const geoP=new THREE.BufferGeometry(), posP=new Float32Array(nPolvo*3), velP=new Float32Array(nPolvo);
+for(let i=0;i<nPolvo;i++){
+  posP[i*3]=(Math.random()-.5)*900; posP[i*3+1]=(Math.random()-.5)*600;
+  posP[i*3+2]=Math.random()*300-100; velP[i]=.08+Math.random()*.25;
+}
+geoP.setAttribute("position",new THREE.BufferAttribute(posP,3));
+const polvo=new THREE.Points(geoP,new THREE.PointsMaterial({size:5,map:texOro,
+  transparent:true,opacity:.16,depthWrite:false,blending:THREE.AdditiveBlending}));
+escena.add(polvo);
+
+/* EL CABALLO: muestrear los trazos del SVG oculto */
+const grupoCaballo=new THREE.Group();
+const svgSrc=document.getElementById("caballo-src");
+const paso=esMovil?9:5.5;
+const basePts=[];
+svgSrc.querySelectorAll("path").forEach(p=>{
+  const L=p.getTotalLength(), n=Math.max(2,Math.floor(L/paso));
+  for(let i=0;i<=n;i++){
+    const pt=p.getPointAtLength(L*i/n);
+    basePts.push(pt.x-470, 330-pt.y, (Math.random()-.5)*46);
+  }
+});
+const nCab=basePts.length/3;
+const geoC=new THREE.BufferGeometry();
+const posC=new Float32Array(basePts);
+geoC.setAttribute("position",new THREE.BufferAttribute(posC,3));
+const fases=new Float32Array(nCab), amps=new Float32Array(nCab);
+for(let i=0;i<nCab;i++){fases[i]=Math.random()*Math.PI*2;amps[i]=.8+Math.random()*1.6;}
+const matCab=new THREE.PointsMaterial({size:esMovil?3.4:3,map:texHueso,transparent:true,
+  opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});
+grupoCaballo.add(new THREE.Points(geoC,matCab));
+
+/* ojo del caballo */
+const matOjo=new THREE.SpriteMaterial({map:texSangre,transparent:true,opacity:0,
+  depthWrite:false,blending:THREE.AdditiveBlending});
+const ojo=new THREE.Sprite(matOjo);
+ojo.position.set(216-470,330-300,26); ojo.scale.set(26,26,1);
+grupoCaballo.add(ojo);
+grupoCaballo.position.set(50,-30,-40);
+escena.add(grupoCaballo);
+
+/* opacidad del caballo controlada por scroll (hero y footer) */
+let caballoTarget=0, caballoOp=0;
+setTimeout(()=>{caballoTarget=1;},reduceMotion?0:1400); /* aparece tras el preloader */
+ScrollTrigger.create({trigger:"#hero",start:"top top",end:"bottom top",scrub:false,
+  onUpdate:s=>{caballoTarget=1-s.progress*1.15;},
+  onLeaveBack:()=>{caballoTarget=1;}});
+ScrollTrigger.create({trigger:"footer",start:"top 80%",end:"bottom bottom",
+  onUpdate:s=>{caballoTarget=Math.max(caballoTarget,s.progress*.9);},
+  onLeaveBack:()=>{caballoTarget=0;}});
+
+/* parallax de cámara con el puntero */
+const mira={x:0,y:0};
+if(!esMovil) addEventListener("pointermove",e=>{
+  mira.x=(e.clientX/innerWidth-.5); mira.y=(e.clientY/innerHeight-.5);
+});
+
+let t0=performance.now();
+function render(t){
+  const dt=(t-t0)/1000; t0=t; const tiempo=t*.001;
+  /* respiración del caballo */
+  caballoOp+=(Math.max(0,Math.min(1,caballoTarget))-caballoOp)*.05;
+  matCab.opacity=caballoOp*.92;
+  matOjo.opacity=caballoOp*(.55+Math.sin(tiempo*1.4)*.35);
+  const e=1+Math.sin(tiempo*1.4)*.18; ojo.scale.set(26*e,26*e,1);
+  if(caballoOp>.02 && !reduceMotion){
+    const arr=geoC.attributes.position.array;
+    for(let i=0;i<nCab;i++){
+      arr[i*3]  =basePts[i*3]  +Math.sin(tiempo*.7+fases[i])*amps[i];
+      arr[i*3+1]=basePts[i*3+1]+Math.cos(tiempo*.6+fases[i]*1.3)*amps[i];
+    }
+    geoC.attributes.position.needsUpdate=true;
+  }
+  /* polvo asciende */
+  const pa=geoP.attributes.position.array;
+  for(let i=0;i<nPolvo;i++){
+    pa[i*3+1]+=velP[i]; if(pa[i*3+1]>320) pa[i*3+1]=-320;
+  }
+  geoP.attributes.position.needsUpdate=true;
+  estrellas.rotation.y+=dt*.004;
+  /* profundidad con el puntero */
+  camara.position.x+=((mira.x*46)-camara.position.x)*.03;
+  camara.position.y+=((-mira.y*30)-camara.position.y)*.03;
+  camara.lookAt(0,0,-100);
+  grupoCaballo.rotation.y=mira.x*.12;
+  renderer.render(escena,camara);
+  requestAnimationFrame(render);
+}
+function medir(){
+  renderer.setSize(innerWidth,innerHeight);
+  camara.aspect=innerWidth/innerHeight; camara.updateProjectionMatrix();
+  const s=Math.min(1,innerWidth/1150);
+  grupoCaballo.scale.set(s,s,s);
+}
+medir(); addEventListener("resize",medir);
+requestAnimationFrame(render);
+
+/* ---------- 4 · ENTRADA DEL HERO ---------- */
+function entradaHero(){
+  gsap.to("#hero h1 .palabra span",{opacity:1,filter:"blur(0px)",y:0,
+    duration:1.6,ease:"power3.out",stagger:.14});
+  gsap.to("#hero .hero-sub",{opacity:1,duration:1.4,delay:1.1});
+  gsap.to("#hero .scroll-pista",{opacity:1,duration:1.4,delay:1.5});
+}
+function entradaHeroInstantanea(){
+  gsap.set("#hero h1 .palabra span",{opacity:1,filter:"none",y:0});
+  gsap.set("#hero .hero-sub, #hero .scroll-pista",{opacity:1});
+}
+
+/* ---------- 5 · SCROLL STORYTELLING ---------- */
+if(!reduceMotion){
+  /* líneas del manifiesto */
+  gsap.utils.toArray(".linea-reveal > span").forEach(sp=>{
+    gsap.to(sp,{y:0,duration:1.2,ease:"power3.out",
+      scrollTrigger:{trigger:sp.parentElement,start:"top 85%"}});
+  });
+  /* títulos y eyebrows */
+  gsap.utils.toArray(".seccion .titulo, .seccion .eyebrow, .prosa, .firma, .glosario div, .invocaciones a")
+    .forEach(el=>{
+      gsap.from(el,{opacity:0,y:40,duration:1.1,ease:"power2.out",
+        scrollTrigger:{trigger:el,start:"top 88%"}});
+    });
+  /* numerales gigantes derivan */
+  gsap.utils.toArray(".numeral").forEach(n=>{
+    gsap.fromTo(n,{y:80},{y:-80,ease:"none",
+      scrollTrigger:{trigger:n.parentElement,start:"top bottom",end:"bottom top",scrub:true}});
+  });
+  /* costillar se dibuja */
+  document.querySelectorAll("#caballo .costillar path").forEach(p=>{
+    const L=p.getTotalLength();
+    p.style.strokeDasharray=L; p.style.strokeDashoffset=L;
+    gsap.to(p,{strokeDashoffset:0,duration:2,ease:"power2.inOut",
+      scrollTrigger:{trigger:"#caballo .costillar",start:"top 80%"}});
+  });
+  /* fragmentos de memoria: parallax */
+  gsap.utils.toArray(".fragmento").forEach(f=>{
+    const v=parseFloat(f.dataset.velocidad||0);
+    gsap.fromTo(f,{y:v*900},{y:v*-900,ease:"none",
+      scrollTrigger:{trigger:"#memoria",start:"top bottom",end:"bottom top",scrub:true}});
+    gsap.from(f,{opacity:0,duration:1,
+      scrollTrigger:{trigger:f,start:"top 92%"}});
+  });
+  /* ruta de conciertos se dibuja con el scroll */
+  const ruta=document.getElementById("ruta-linea");
+  const RL=ruta.getTotalLength();
+  ruta.style.strokeDasharray=RL; ruta.style.strokeDashoffset=RL;
+  gsap.to(ruta,{strokeDashoffset:0,ease:"none",
+    scrollTrigger:{trigger:"#conciertos .mapa",start:"top 75%",end:"bottom 60%",scrub:true}});
+  gsap.utils.toArray(".fecha").forEach(f=>{
+    gsap.from(f,{opacity:0,x:-30,duration:.9,
+      scrollTrigger:{trigger:f,start:"top 88%"}});
+  });
+}
+
+/* nav activa */
+document.querySelectorAll("main .seccion, #hero").forEach(sec=>{
+  const enlace=document.querySelector(`#nav-ritual a[href="#${sec.id}"]`);
+  if(!enlace) return;
+  ScrollTrigger.create({trigger:sec,start:"top 55%",end:"bottom 55%",
+    onToggle:s=>enlace.classList.toggle("activa",s.isActive)});
+});
+
+/* ---------- 6 · GALERÍA 3D ---------- */
+const escenaRitual=document.getElementById("ritual-escena");
+if(!esMovil){
+  document.querySelectorAll(".pieza").forEach(p=>{
+    p.style.transform=`translateZ(var(--z))`;
+    if(!reduceMotion) gsap.to(p,{y:"+=26",duration:3+Math.random()*3,
+      yoyo:true,repeat:-1,ease:"sine.inOut",delay:Math.random()*2});
+  });
+  document.getElementById("ritual-espacio").addEventListener("pointermove",e=>{
+    const r=e.currentTarget.getBoundingClientRect();
+    const rx=((e.clientY-r.top)/r.height-.5)*-7, ry=((e.clientX-r.left)/r.width-.5)*9;
+    escenaRitual.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
+  });
+}
+
+/* ---------- 7 · GLITCH CEREMONIAL ---------- */
+if(!reduceMotion){
+  (function glitchear(){
+    setTimeout(()=>{
+      document.body.classList.add("glitch");
+      setTimeout(()=>document.body.classList.remove("glitch"),190);
+      glitchear();
+    },6000+Math.random()*8000);
+  })();
+}
+
+/* ---------- 8 · EL RITUAL SONORO (Web Audio) ---------- */
+const eq=document.getElementById("eq");
+const nBarras=40;
+for(let i=0;i<nBarras;i++) eq.appendChild(document.createElement("span"));
+const barras=[...eq.children];
+
+let ctx=null,analizador=null,ganMaster=null,oscs=[],filtro=null,lfo=null,ruido=null;
+let sonando=false, freqBase=55;
+
+function construirDrone(){
+  ctx=new (window.AudioContext||window.webkitAudioContext)();
+  ganMaster=ctx.createGain(); ganMaster.gain.value=0;
+  filtro=ctx.createBiquadFilter(); filtro.type="lowpass";
+  filtro.frequency.value=380; filtro.Q.value=6;
+  lfo=ctx.createOscillator(); const lfoG=ctx.createGain();
+  lfo.frequency.value=.06; lfoG.gain.value=180;
+  lfo.connect(lfoG).connect(filtro.frequency); lfo.start();
+  analizador=ctx.createAnalyser(); analizador.fftSize=128;
+  analizador.smoothingTimeConstant=.82;
+  filtro.connect(ganMaster).connect(analizador).connect(ctx.destination);
+  /* ruido de cinta */
+  const buf=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);
+  const d=buf.getChannelData(0);
+  for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*.35;
+  ruido=ctx.createBufferSource(); ruido.buffer=buf; ruido.loop=true;
+  const bp=ctx.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=900; bp.Q.value=.6;
+  const gRuido=ctx.createGain(); gRuido.gain.value=.05;
+  ruido.connect(bp).connect(gRuido).connect(filtro); ruido.start();
+  encenderVoces();
+}
+function encenderVoces(){
+  const defs=[
+    {tipo:"sine",     mul:1,     gan:.34},
+    {tipo:"sine",     mul:2.003, gan:.12},
+    {tipo:"sawtooth", mul:1.498, gan:.055},
+    {tipo:"triangle", mul:.5,    gan:.20},
+  ];
+  oscs=defs.map(d=>{
+    const o=ctx.createOscillator(), g=ctx.createGain();
+    o.type=d.tipo; o.frequency.value=freqBase*d.mul; g.gain.value=d.gan;
+    o.connect(g).connect(filtro); o.start();
+    return {o,mul:d.mul};
+  });
+}
+function cambiarFrecuencia(f){
+  freqBase=f;
+  if(oscs.length) oscs.forEach(v=>
+    v.o.frequency.exponentialRampToValueAtTime(f*v.mul,ctx.currentTime+1.8));
+}
+const btn=document.getElementById("btn-ritual");
+const btnTexto=document.getElementById("btn-texto");
+const estadoTexto=document.getElementById("estado-texto");
+btn.addEventListener("click",async()=>{
+  if(!ctx) construirDrone();
+  if(ctx.state==="suspended") await ctx.resume();
+  sonando=!sonando;
+  ganMaster.gain.cancelScheduledValues(ctx.currentTime);
+  ganMaster.gain.linearRampToValueAtTime(sonando?.13:0,ctx.currentTime+(sonando?2.5:1.2));
+  document.body.classList.toggle("sonando",sonando);
+  btn.setAttribute("aria-pressed",sonando);
+  btnTexto.textContent=sonando?"silenciar":"iniciar el ritual";
+  estadoTexto.textContent=sonando?"sonando":"silencio";
+  if(sonando) animarEQ();
+});
+document.querySelectorAll(".pista").forEach(p=>{
+  p.addEventListener("click",()=>{
+    document.querySelectorAll(".pista").forEach(x=>x.classList.remove("viva"));
+    p.classList.add("viva");
+    const f=parseFloat(p.dataset.freq);
+    if(ctx) cambiarFrecuencia(f); else freqBase=f;
+    if(!sonando) btn.click();
+  });
+});
+const datos=new Uint8Array(64);
+function animarEQ(){
+  if(!sonando){barras.forEach(b=>b.style.transform="scaleY(.06)");return;}
+  analizador.getByteFrequencyData(datos);
+  for(let i=0;i<nBarras;i++){
+    const v=datos[Math.floor(i*datos.length/nBarras/1.6)]/255;
+    barras[i].style.transform=`scaleY(${Math.max(.05,v*(0.4+Math.sin(i*.4+performance.now()*.002)*.15+.6))})`;
+  }
+  requestAnimationFrame(animarEQ);
+}
+
+/* refresco de triggers al cargar fuentes */
+addEventListener("load",()=>ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>
